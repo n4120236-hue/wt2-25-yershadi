@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>City Bike Sharing — Fare &amp; CO₂ Calculator (Variant 25)</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="card header">
+      <div>
+        <h1>City Bike Sharing Calculator</h1>
+        <p class="muted">Variant 25 · Ride fare across plans &amp; CO₂ saved</p>
+      </div>
+      <div class="student-badge">
+        <strong>Nurassyl Yershadi</strong>
+        <span>Group SE-2524 · WT2 A1</span>
+      </div>
+    </header>
+
+    {{ERRORS_BLOCK}}
+    {{RESULT_BLOCK}}
+
+    <form class="card form" action="/calculate" method="POST">
+      <div class="field">
+        <label for="minutes">Ride duration (minutes)</label>
+        <input
+          id="minutes"
+          name="minutes"
+          type="number"
+          step="any"
+          required
+          placeholder="e.g. 50"
+          value="{{MINUTES_VALUE}}"
+        />
+      </div>
+
+      <div class="field">
+        <label for="distance">Distance (km)</label>
+        <input
+          id="distance"
+          name="distance"
+          type="number"
+          step="any"
+          required
+          placeholder="e.g. 5"
+          value="{{DISTANCE_VALUE}}"
+        />
+      </div>
+
+      <div class="field">
+        <label for="plan">Tariff plan</label>
+        <select id="plan" name="plan">
+          <option value="pay-as-you-go" {{PLAN_PAYG_SELECTED}}>Pay-as-you-go (200 KZT + 30 KZT/min)</option>
+          <option value="day-pass" {{PLAN_DAY_SELECTED}}>Day pass (first 60 min free, then 20 KZT/min)</option>
+          <option value="subscription" {{PLAN_SUB_SELECTED}}>Subscription (first 45 min free, then 15 KZT/min)</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn">Calculate</button>
+    </form>
+
+    <section class="card">
+      <div class="history-header">
+        <h2>Recent Calculations</h2>
+        <button type="button" id="clear-history-btn" class="btn-secondary">Clear History</button>
+      </div>
+      {{HISTORY_BLOCK}}
+    </section>
+  </main>
+
+  <script>
+    const clearBtn = document.getElementById("clear-history-btn");
+    if (clearBtn) {
+      clearBtn.addEventListener("click", async () => {
+        const res = await fetch("/api/history", { method: "DELETE" });
+        if (res.ok || res.status === 204) {
+          window.location.reload();
+        }
+      });
+    }
+  </script>
+</body>
+</html>
